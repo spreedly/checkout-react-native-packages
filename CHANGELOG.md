@@ -6,7 +6,7 @@
 
 ### Added
 
-- **Apple Pay (iOS only)** — new optional package `@spreedly/react-native-checkout-apple-pay`, wrapping the iOS SDK's `SpreedlyApplePay` module (iOS SDK 1.8.0): `ApplePayButton` (Apple's official button + sheet with the required `signedAuth` (fresh signed auth for every attempt) and `processPayment` (server charge), optional `prepareForPresentation`, field errors on decline, pending / status-unknown handling), `ApplePaySetUpButton`, availability checks, `openWalletSetup`, subscriptions (merchant tokens), and an Apple Pay row in the card drop-in (`ApplePay.setDropInWallet`). No-op on Android. See the [Apple Pay guide](guides/apple_pay_guide.md).
+- **Apple Pay (iOS only)** — new optional package `@spreedly/react-native-checkout-apple-pay`, wrapping the iOS SDK's `SpreedlyApplePay` module (iOS SDK 1.8.0): `ApplePayButton` (Apple's official button + sheet with the required `signedAuth` (fresh signed auth for every attempt) and `processPayment` (server charge), optional `prepareForPresentation`, field errors on decline, pending / status-unknown handling), `ApplePaySetUpButton`, availability checks, `openWalletSetup`, subscriptions (merchant tokens), and an Apple Pay row in the card drop-in (`ApplePay.setDropInWallet`). No-op on Android.
 - Core ships `scripts/SpreedlyApplePay.podspec`, which installs the prebuilt `SpreedlyApplePay.xcframework` from the same `checkout-ios-package` release as the other Spreedly pods (the iOS SDK publishes Apple Pay for Swift Package Manager only). `init_spreedly_checkout_pods()` uses it automatically when the Apple Pay package is installed.
 - On iOS, `paymentBottomSheet` `walletDividerLabel` (Android-only in 1.5.0) now also sets the divider text above the Apple Pay row, and the new iOS option `dismissOnWalletButtonSuccess` controls whether the sheet closes after an Apple Pay success. The embedded `PaymentBottomSheet` gets a `walletDividerLabel` prop (iOS).
 - `onPaymentBottomSheetResult` results from the drop-in's Apple Pay row carry `isWalletPayment: true`, kept on `mapPaymentResult`'s `success` outcome (already charged by `processPayment`: don't charge again); payment results carry `isApplePayMerchantToken` / `applePayMerchantTokenIdentifier` (completed) and `isStatusUnknown` (failed); payment method responses carry `mpan_metadata` (iOS Apple Pay).
@@ -54,7 +54,7 @@
 
 ### Changed
 
-- `GITHUB_USERNAME` / `GITHUB_TOKEN` are now recommended as shell environment variables rather than in a project `.env`, which some tools (such as react-native-config) compile into the app. `~/.gradle/gradle.properties` is also supported; existing setups keep working. See [Build credentials](guides/integration_guide.md#build-credentials).
+- `GITHUB_USERNAME` / `GITHUB_TOKEN` are now recommended as shell environment variables rather than in a project `.env`, which some tools (such as react-native-config) compile into the app. `~/.gradle/gradle.properties` is also supported; existing setups keep working. See [Build credentials](https://github.com/spreedly/checkout-react-native-example/blob/main/docs/guides/integration_guide.md#build-credentials).
 - Example app: `GITHUB_TOKEN` is no longer in `.env.example`, Android release builds refuse it in `example/.env`.
 - Docs: the privacy policy covers the optional packages and 3DS, and the `metadata` docs say not to put card or personal data in it.
 - Docs: auth `signature` is now described as RSA-SHA256, not HMAC.
@@ -83,7 +83,7 @@
   - Exported `CustomValidatableFields` (29 wire keys) plus `addValidation` / `removeValidation` / `removeAllValidations` / `runCustomValidationBeforeSubmit` that forward to native Spreedly (no recipe logic in the SDK).
   - `SPLTextField` prop `enableCustomValidationOnBlur` (iOS opt-in; Android runs blur validators when registered).
   - Example app catalogue matches native SDK demos via `Platform`: Android single **Field configuration** card (`DemoOptionalFieldConfigCard` groups, Req, Custom validation); iOS two-card Optional address groups + Additional Fields Configuration.
-  - [Integration Guide](guides/integration_guide.md) documents catalogue field constants, merchant custom validators, and `CUSTOM_FIELD_VALIDATION`.
+  - [Integration Guide](https://github.com/spreedly/checkout-react-native-example/blob/main/docs/guides/integration_guide.md) documents catalogue field constants, merchant custom validators, and `CUSTOM_FIELD_VALIDATION`.
 
 ### Changed
 
@@ -123,8 +123,8 @@
 
 ### Added
 
-- **Mandate at tokenization**: optional `mandate` on `SpreedlyCore.createCreditCard()` and `SpreedlyCore.createBankAccount()`, forwarded verbatim to Spreedly at `payment_method.mandate`. Opaque to the SDK — Spreedly owns the schema and validates server-side, versioned by `source_version`, so mandate changes never require an SDK upgrade. Reference wire semantics are ECMA-262 `JSON.stringify`: `NaN`/`Infinity` encode as `null`, and the field is omitted only when absent or empty. A mandate value with no JSON representation fails the call with an error naming the key — the SDK never silently drops or alters a mandate. Exports a `Mandate` type for typing your own mandate values. Never put cardholder data in a mandate. See [Integration Guide](guides/integration_guide.md#mandates).
-- **Full payment method response passthrough**: completed results from `createCreditCard`, `createBankAccount`, payment/ACH bottom sheets, and recache now include the native Spreedly `paymentMethodResponse` (transaction + payment_method fields), plus `shouldRetain`, `state`, and `paymentMethodUpdatedAt` when present. `mapPaymentResult()` is unchanged for UI outcomes; read the full payload from the raw promise/event result. See [Integration Guide](guides/integration_guide.md#api-reference).
+- **Mandate at tokenization**: optional `mandate` on `SpreedlyCore.createCreditCard()` and `SpreedlyCore.createBankAccount()`, forwarded verbatim to Spreedly at `payment_method.mandate`. Opaque to the SDK — Spreedly owns the schema and validates server-side, versioned by `source_version`, so mandate changes never require an SDK upgrade. Reference wire semantics are ECMA-262 `JSON.stringify`: `NaN`/`Infinity` encode as `null`, and the field is omitted only when absent or empty. A mandate value with no JSON representation fails the call with an error naming the key — the SDK never silently drops or alters a mandate. Exports a `Mandate` type for typing your own mandate values. Never put cardholder data in a mandate. See [Integration Guide](https://github.com/spreedly/checkout-react-native-example/blob/main/docs/guides/integration_guide.md#mandates).
+- **Full payment method response passthrough**: completed results from `createCreditCard`, `createBankAccount`, payment/ACH bottom sheets, and recache now include the native Spreedly `paymentMethodResponse` (transaction + payment_method fields), plus `shouldRetain`, `state`, and `paymentMethodUpdatedAt` when present. `mapPaymentResult()` is unchanged for UI outcomes; read the full payload from the raw promise/event result. See [Integration Guide](https://github.com/spreedly/checkout-react-native-example/blob/main/docs/guides/integration_guide.md#api-reference).
 
 ### Changed
 
@@ -143,11 +143,11 @@
 
 ### Added
 
-- **Click to Pay package** (`@spreedly/react-native-checkout-click-to-pay`): Mastercard Click to Pay with branded button, prepare flow, and custom themes. See [Click to Pay Guide](guides/click_to_pay_guide.md).
+- **Click to Pay package** (`@spreedly/react-native-checkout-click-to-pay`): Mastercard Click to Pay with branded button, prepare flow, and custom themes. See [Click to Pay Guide](https://github.com/spreedly/checkout-react-native-example/blob/main/docs/guides/click_to_pay_guide.md).
 
 ### Changed
 
-- `spreedly_post_install(installer)` now also disables Xcode 17+ explicit modules (`SWIFT_ENABLE_EXPLICIT_MODULES` / `CLANG_ENABLE_EXPLICIT_MODULES`) and pins `-Onone`/`wholemodule` Swift optimization for Stripe pods, working around a Swift 6.2.1+ compiler crash. These were previously boilerplate merchants had to copy into their own Podfile's `post_install`; they're now applied automatically by the one-line SDK call. See [Integration Guide](guides/integration_guide.md) and [Stripe APM Guide](guides/stripe_apm_guide.md).
+- `spreedly_post_install(installer)` now also disables Xcode 17+ explicit modules (`SWIFT_ENABLE_EXPLICIT_MODULES` / `CLANG_ENABLE_EXPLICIT_MODULES`) and pins `-Onone`/`wholemodule` Swift optimization for Stripe pods, working around a Swift 6.2.1+ compiler crash. These were previously boilerplate merchants had to copy into their own Podfile's `post_install`; they're now applied automatically by the one-line SDK call. See [Integration Guide](https://github.com/spreedly/checkout-react-native-example/blob/main/docs/guides/integration_guide.md) and [Stripe APM Guide](https://github.com/spreedly/checkout-react-native-example/blob/main/docs/guides/stripe_apm_guide.md).
 - Threeds documentations updated for developer & merchants
 
 ### Native SDK Versions
@@ -167,9 +167,9 @@
 
 ### Added
 
-- **Threeds package** (`@spreedly/react-native-checkout-threeds`): Android-only optional satellite that pulls `com.spreedly:checkout-threeds` (Global Forter + Gateway-Specific 3DS). Card-only Android apps no longer need Forter Maven credentials. iOS 3DS remains in core. See [Integration Guide](guides/integration_guide.md) and [3DS Guide](guides/3ds_guide.md).
-- **Stripe Radar package** (`@spreedly/react-native-checkout-stripe-radar`): headless `StripeRadar.createRadarSession()` wrapping native `checkout-stripe-radar` / `SpreedlyStripeRadar`. See [Stripe Radar Guide](guides/stripe-radar.md).
-- **ACH bank account**: `SpreedlyCore.achBankAccountBottomSheet()`, `SpreedlyCore.createBankAccount()`, ACH `FormFieldTypes`, and `BankAccountType` / `BankAccountHolderType` enums. See [ACH Bank Account Guide](guides/ach_bank_account_guide.md).
+- **Threeds package** (`@spreedly/react-native-checkout-threeds`): Android-only optional satellite that pulls `com.spreedly:checkout-threeds` (Global Forter + Gateway-Specific 3DS). Card-only Android apps no longer need Forter Maven credentials. iOS 3DS remains in core. See [Integration Guide](https://github.com/spreedly/checkout-react-native-example/blob/main/docs/guides/integration_guide.md) and [3DS Guide](https://github.com/spreedly/checkout-react-native-example/blob/main/docs/guides/3ds_guide.md).
+- **Stripe Radar package** (`@spreedly/react-native-checkout-stripe-radar`): headless `StripeRadar.createRadarSession()` wrapping native `checkout-stripe-radar` / `SpreedlyStripeRadar`. See [Stripe Radar Guide](https://github.com/spreedly/checkout-react-native-example/blob/main/docs/guides/stripe-radar.md).
+- **ACH bank account**: `SpreedlyCore.achBankAccountBottomSheet()`, `SpreedlyCore.createBankAccount()`, ACH `FormFieldTypes`, and `BankAccountType` / `BankAccountHolderType` enums. See [ACH Bank Account Guide](https://github.com/spreedly/checkout-react-native-example/blob/main/docs/guides/ach_bank_account_guide.md).
 
 ### Breaking
 
